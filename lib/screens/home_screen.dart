@@ -733,75 +733,73 @@ class FeatureItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: AnimatedScale(
-        duration: const Duration(milliseconds: 120),
-        scale: 1,
+    return AnimatedScale(
+      duration: const Duration(milliseconds: 120),
+      scale: 1,
 
-        child: GestureDetector(
-          onTap: onTap,
+      child: GestureDetector(
+        onTap: onTap,
 
-          child: Container(
-            height: 118,
-            margin: const EdgeInsets.symmetric(horizontal: 6),
+        child: Container(
+          height: 118,
+          margin: const EdgeInsets.symmetric(horizontal: 6),
 
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
 
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFFFFFFF), Color(0xFFF3F7F6)],
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFFFFFFFF), Color(0xFFF3F7F6)],
+            ),
+
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 18,
+                offset: const Offset(0, 10),
+              ),
+            ],
+
+            border: Border.all(color: Colors.white.withOpacity(0.7)),
+          ),
+
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(18),
+
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF15725F), Color(0xFF25A58A)],
+                  ),
+
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.green.withOpacity(0.18),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+
+                child: Icon(icon, color: Colors.white, size: 26),
               ),
 
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 18,
-                  offset: const Offset(0, 10),
+              const SizedBox(height: 12),
+
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF18342E),
                 ),
-              ],
-
-              border: Border.all(color: Colors.white.withOpacity(0.7)),
-            ),
-
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(18),
-
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF15725F), Color(0xFF25A58A)],
-                    ),
-
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.green.withOpacity(0.18),
-                        blurRadius: 18,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-
-                  child: Icon(icon, color: Colors.white, size: 26),
-                ),
-
-                const SizedBox(height: 12),
-
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF18342E),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
